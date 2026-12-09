@@ -126,3 +126,17 @@ tr:nth-child(even) td { background: #16161b; }
 header.site { background: #0b0b0d; border-bottom: 1px solid #1f1f25; }
 footer { border-top-color: var(--line); }
 ::selection { background: #ff5e5b; color: #fff; }
+/* v7: one palette everywhere - near-black, greys, Ko-fi coral (#ff5e5b) as the only accent, Ko-fi dotted grain on every banner */
+:root, body.cp, body.er, body.sk { --accent: #ff5e5b; --accent2: #ff5e5b; --game: #ff5e5b; --game2: #ff5e5b; }
+a { color: #ff7a77; } h3 { color: #ff7a77; }
+header.site nav a.home { color: #ff5e5b; }
+.me .avatar { border-color: #ff5e5b; box-shadow: 0 4px 16px rgba(255,94,91,.30); }
+.box, .box.warn { background: #18181e; border-left-color: #ff5e5b; }
+.banner::before { background: linear-gradient(180deg, rgba(11,11,12,.10) 0%, rgba(11,11,12,.55) 55%, rgba(11,11,12,.95) 100%); }
+.banner .fx, body.cp .banner .fx, body.er .banner .fx, body.sk .banner .fx {
+  inset: 0; animation: none; opacity: .12; background: none;
+  background-image: radial-gradient(#fff 1px, transparent 1.2px); background-size: 4px 4px; }
+.banner .tag, body.cp .banner .tag { color: #ff5e5b; border-color: #ff5e5b; animation: none; background: rgba(11,11,12,.55); }
+body.er .banner h1 { text-shadow: 0 2px 18px rgba(0,0,0,.7); }
+.banner .bg { filter: saturate(.85) contrast(1.05); }
+::selection { background: #ff5e5b; }
