@@ -97,3 +97,18 @@ body.sk .banner .fx { background: radial-gradient(ellipse at 15% 100%, rgba(209,
 .banner.lee .tag { color: #ff5e5b; border-color: #ff5e5b; }
 .banner.lee h1 span { color: #ff5e5b; }
 @media (max-width: 600px) { .banner.lee .bg { width: 100%; opacity: .55; } }
+/* v5: front banner = the Ko-fi cover layout (contained card, text left, Lee right) */
+.banner.lee { max-width: 1180px; height: 390px; margin: 26px auto 8px; border-radius: 14px; clip-path: none;
+              box-shadow: 0 10px 34px rgba(0,0,0,.35); }
+.banner.lee .bg { width: 60%; background-position: center 25%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 40%);
+                  mask-image: linear-gradient(90deg, transparent 0%, #000 40%); animation-duration: 30s; }
+.banner.lee::before { display: block; background: linear-gradient(90deg, #0b0b0c 0%, #0b0b0c 38%, rgba(11,11,12,.85) 46%, rgba(11,11,12,.25) 62%, rgba(11,11,12,0) 75%); }
+.banner.lee .fx { opacity: .13; }
+.banner.lee .inner { max-width: none; margin: 0; padding: 0 0 0 80px; justify-content: center; width: 640px; }
+.banner.lee .bar { width: 56px; height: 5px; background: #fff; border-radius: 3px; margin-bottom: 22px; }
+.banner.lee h1 { font-size: 56px; font-weight: 800; letter-spacing: -1px; line-height: 1.04; margin: 0; text-shadow: none; }
+.banner.lee .sub { margin-top: 18px; font-size: 19px; line-height: 1.6; color: #e8e8e8; }
+.banner.lee .dot { color: #ff5e5b; margin: 0 9px; }
+@media (max-width: 1220px) { .banner.lee { margin: 18px 20px 8px; } }
+@media (max-width: 700px) { .banner.lee { height: 300px; } .banner.lee .inner { padding-left: 26px; width: auto; }
+  .banner.lee h1 { font-size: 34px; } .banner.lee .sub { font-size: 15px; } .banner.lee::before { background: rgba(11,11,12,.55); } }
