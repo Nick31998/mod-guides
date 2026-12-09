@@ -24,3 +24,52 @@ ol.steps li, ul li { margin-bottom: 6px; }
 .related { margin-top: 26px; font-size: 15px; }
 footer { max-width: var(--max); margin: 0 auto; padding: 20px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 .box > b:first-child { display: block; margin-bottom: 2px; }
+
+/* ---- game banners (added by add-banners.mjs) ---- */
+body.cp { --accent: #e3146f; --game: #00e5ff; --game2: #fcee0a; }
+body.er { --accent: #a8791f; --game: #e8c66a; --game2: #f4ead2; }
+body.sk { --accent: #d1157f; --game: #ff4fae; --game2: #6ee08a; }
+body.cp h2 { border-bottom-color: var(--game); }
+body.er h2 { border-bottom-color: var(--game); }
+.banner { position: relative; height: 330px; overflow: hidden; background: #0b0910; color: #fff;
+          clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); margin-bottom: -10px; }
+.banner .bg { position: absolute; inset: -8%; background-size: cover; background-position: center;
+              animation: drift 26s ease-in-out infinite alternate; will-change: transform; }
+@keyframes drift { from { transform: scale(1.02) translate(-2%, 1%); } to { transform: scale(1.14) translate(2%, -2%); } }
+.banner::before { content: ""; position: absolute; inset: 0; z-index: 1;
+                  background: linear-gradient(180deg, rgba(10,8,14,.15) 0%, rgba(10,8,14,.55) 55%, rgba(10,8,14,.92) 100%); }
+.banner .fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.banner .inner { position: relative; z-index: 2; max-width: var(--max); height: 100%; margin: 0 auto; padding: 0 20px 52px;
+                 display: flex; flex-direction: column; justify-content: flex-end; }
+.banner .tag { align-self: flex-start; font-size: 12px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase;
+               padding: 4px 10px; border: 1.5px solid var(--game); color: var(--game); border-radius: 4px; background: rgba(0,0,0,.35); }
+.banner h1 { color: #fff; margin: 12px 0 0; text-shadow: 0 2px 18px rgba(0,0,0,.7); }
+.banner.home h1 { font-size: 38px; }
+/* Cyberpunk: scanlines + neon flicker on the tag */
+body.cp .banner .fx { background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px),
+                      linear-gradient(90deg, rgba(0,229,255,.18), transparent 40%, rgba(227,20,111,.22)); }
+body.cp .banner .tag { color: var(--game2); border-color: var(--game2); animation: flicker 6s infinite; }
+@keyframes flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .35; } 95% { opacity: 1; } 96% { opacity: .5; } }
+/* Elden Ring: slow drifting fog + gold glow */
+body.er .banner .fx { inset: -10%; background: radial-gradient(ellipse at 20% 80%, rgba(255,255,255,.22), transparent 55%),
+                      radial-gradient(ellipse at 80% 70%, rgba(232,198,106,.18), transparent 50%);
+                      animation: fog 18s ease-in-out infinite alternate; }
+@keyframes fog { from { transform: translateX(-4%); opacity: .7; } to { transform: translateX(4%); opacity: 1; } }
+body.er .banner h1 { text-shadow: 0 0 24px rgba(232,198,106,.45), 0 2px 18px rgba(0,0,0,.7); }
+/* Suicide Squad: purple/pink glow pulse */
+body.sk .banner .fx { background: radial-gradient(ellipse at 15% 100%, rgba(209,21,127,.40), transparent 60%),
+                      radial-gradient(ellipse at 90% 10%, rgba(120,60,255,.30), transparent 55%);
+                      animation: pulse 7s ease-in-out infinite alternate; }
+@keyframes pulse { from { opacity: .65; } to { opacity: 1; } }
+/* front page game cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 22px 0 10px; }
+.card { display: block; border-radius: 10px; overflow: hidden; background: #15121b; color: #fff; text-decoration: none;
+        box-shadow: 0 6px 20px rgba(0,0,0,.18); transition: transform .25s, box-shadow .25s; }
+.card .pic { height: 130px; background-size: cover; background-position: center; transition: transform .6s; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,.28); }
+.card:hover .pic { transform: scale(1.08); }
+.card .txt { padding: 12px 14px 14px; position: relative; background: #15121b; }
+.card b { display: block; font-size: 17px; margin-bottom: 4px; }
+.card span { font-size: 14px; color: #c9ccd6; line-height: 1.45; display: block; }
+@media (max-width: 600px) { .banner { height: 250px; } .banner h1 { font-size: 25px; } }
+@media (prefers-reduced-motion: reduce) { .banner .bg, .banner .fx, .banner .tag { animation: none !important; } .card, .card .pic { transition: none; } }
