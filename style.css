@@ -85,3 +85,15 @@ body.sk .banner .fx { background: radial-gradient(ellipse at 15% 100%, rgba(209,
 .pill.kofi { background: #ff5e5b; }
 .pill img, .pill svg { flex: none; }
 @media (max-width: 600px) { .me { flex-direction: column; align-items: flex-start; } }
+/* front page: Rock Lee banner, same look as the Ko-fi cover */
+.banner.lee { background: #0b0b0c; }
+.banner.lee::before { display: none; }
+.banner.lee .bg { inset: 0; left: auto; width: 62%; background: url(img/lee.png) center 30%/cover no-repeat;
+  filter: grayscale(1) contrast(1.45) brightness(1.08);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  animation: leezoom 22s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+@keyframes leezoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+.banner.lee .fx { background-image: radial-gradient(#fff 1px, transparent 1.2px); background-size: 4px 4px; opacity: .10; }
+.banner.lee .tag { color: #ff5e5b; border-color: #ff5e5b; }
+.banner.lee h1 span { color: #ff5e5b; }
+@media (max-width: 600px) { .banner.lee .bg { width: 100%; opacity: .55; } }
