@@ -141,8 +141,6 @@ body.er .banner h1 { text-shadow: 0 2px 18px rgba(0,0,0,.7); }
 .banner .bg { filter: saturate(.85) contrast(1.05); }
 ::selection { background: #ff5e5b; }
 /* v8: mods page + front page mods band */
-.banner.lee.small { height: 250px; }
-.banner.lee.small h1 { font-size: 50px; }
 .mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin: 14px 0 30px; }
 .mod { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #18181e; border: 1px solid #26262e;
        color: #fff; text-decoration: none; transition: transform .25s, border-color .25s; }
