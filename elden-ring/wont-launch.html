@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modded Elden Ring won't launch or starts without mods: fixes</title>
+<meta name="description" content="Modded Elden Ring won't start, closes right away, or loads with no mods? The checks to go through in order: launcher, Steam, antivirus, config paths and old DLLs.">
+<link rel="canonical" href="https://nick31998.github.io/mod-guides/elden-ring/wont-launch.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><nav>
+  <a class="home" href="../index.html">Nickfinite1998's mod guides</a>
+  <a href="../cyberpunk/index.html">Cyberpunk 2077</a>
+  <a href="../elden-ring/index.html">Elden Ring</a>
+  <a href="../sskjl/index.html">Suicide Squad</a>
+</nav></header>
+<main>
+  <h1>Modded Elden Ring won't launch, or starts without any mods</h1>
+  <p class="lede">You hit play and nothing happens, or the game closes straight away, or it opens like you never installed anything. These are the checks I'd go through, quickest ones first.</p>
+
+  <h2>Before you change anything, back up your save</h2>
+  <p>Saves live in <code>%APPDATA%\EldenRing\&lt;long number&gt;\</code>, and that number is your Steam ID. The normal save is <code>ER0000.sl2</code> and Seamless Co-op uses <code>ER0000.co2</code>. Copy the whole folder somewhere safe and put the date in the folder name. It takes a minute and it's the only undo button you've got.</p>
+
+  <h2>The checks, in order</h2>
+  <ol class="steps">
+    <li><b>Are you launching it the right way?</b> Steam's Play button starts the game <i>unmodded</i>, with anti-cheat on, and that's the most common reason for "my mods don't show up". Use <code>launchmod_eldenring.bat</code> if you're on Mod Engine 2, <code>ersc_launcher.exe</code> for Seamless Co-op, or whatever launcher your mod tells you to use. I'd make a desktop shortcut to it so you never mix the two up.</li>
+    <li>Make sure Steam is open and online. The game needs it running even when you're playing offline with mods.</li>
+    <li><b>"Inappropriate activity detected" on a normal launch?</b> That's usually Elden Mod Loader's <code>dinput8.dll</code> in the game folder getting caught by anti-cheat. Rename it to <code>_dinput8.dll</code> when you want to play vanilla and rename it back for modded play.</li>
+    <li>Check whether your antivirus ate a file. DLL mods inject code into the game and some antivirus tools flag that. Look in the quarantine for <code>dinput8.dll</code>, <code>ersc.dll</code> or other mod DLLs, restore them and add an exclusion for the game folder (only for mods from places you trust, like Nexus Mods).</li>
+    <li>Go through the paths in <code>config_eldenring.toml</code>. If a DLL path in there doesn't match the real folder, that mod just doesn't load. No error, nothing. Typos, missing quotes and missing commas are the things to look for.</li>
+    <li><b>Getting "Could not find signature!"?</b> A DLL mod can't find the game code it expects, usually because it's out of date for your game version. That one has <a href="could-not-find-signature.html">its own page</a>.</li>
+    <li>If the mods load but the game closes instantly, it's a crash rather than a launch problem. The most common cause is a <code>regulation.bin</code> mod built for a different game version (see <a href="regulation-bin-conflicts.html">regulation.bin conflicts</a>). The other usual suspect is two DLL mods doing the same job, two FPS unlockers say. Keep one.</li>
+  </ol>
+
+  <h2>What a correct Mod Engine 2 config looks like</h2>
+  <p>Each DLL goes in quotes, separated by commas, with paths relative to the Mod Engine folder:</p>
+  <p><code>external_dlls = [ "SeamlessCoop/ersc.dll", "dllMods/MyMod.dll" ]</code></p>
+  <p><code>mods = [ { enabled = true, name = "default", path = "mod" } ]</code></p>
+  <p>A <code>#</code> at the start of a line switches it off without deleting it, which is handy when you're testing.</p>
+
+  <div class="box"><b>Mod Engine 2 or me3?</b>
+  Mod Engine 2's developers have said it's discontinued and that future work happens in me3, which uses <code>.me3</code> profile files instead of the toml. Most mods still use Mod Engine 2 for now. If a mod page tells you to use me3, go with what the page says. The checks above apply to both.</div>
+
+  <div class="box warn"><b>Keep modded play offline</b>
+  Elden Ring's online play is protected by Easy Anti-Cheat, and most mod setups launch with anti-cheat off, so they're offline only. Taking modified game files online can get your account soft-banned. To play online, use the normal Steam launch with mods fully removed or disabled. Seamless Co-op is the exception because it runs its own separate co-op system.</div>
+
+  <h2>Still stuck?</h2>
+  <p>Change one thing at a time and test after each change. If you change three things and it starts working, you won't know which one did it. And if the game updated recently, have a look at <a href="mods-broke-after-patch.html">mods stopped working after a patch</a>.</p>
+
+  <div class="cta">
+    <b>The full guide</b><br>
+    I put everything in a 12-page PDF. Besides launch problems it covers crashes and freezes, reading mod logs, locked items and spells, a half-split method to find the bad mod in a few tests, Seamless Co-op with other mods, and a clean reset that keeps your saves.<br>
+    <a class="btn" href="https://ko-fi.com/s/726dd0f5a2">Get the PDF on Ko-fi</a>
+  </div>
+  <div class="related"><b>More free pages:</b> <a href="could-not-find-signature.html">"Could not find signature!" error</a> · <a href="seamless-coop-not-working.html">Seamless Co-op not working</a> · <a href="mods-broke-after-patch.html">Mods broke after a patch</a> · <a href="regulation-bin-conflicts.html">regulation.bin conflicts</a> · <a href="index.html">All Elden Ring guides</a></div>
+</main>
+<footer>By Nickfinite1998. Written with some AI help. Not affiliated with FromSoftware or Bandai Namco.</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find which mod is crashing Cyberpunk 2077</title>
+<meta name="description" content="Too many mods to test one by one? Split them in half. It finds the mod crashing Cyberpunk 2077 in about 8 launches, even with 200 mods installed.">
+<link rel="canonical" href="https://nick31998.github.io/mod-guides/cyberpunk/find-the-broken-mod.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><nav>
+  <a class="home" href="../index.html">Nickfinite1998's mod guides</a>
+  <a href="../cyberpunk/index.html">Cyberpunk 2077</a>
+  <a href="../elden-ring/index.html">Elden Ring</a>
+  <a href="../sskjl/index.html">Suicide Squad</a>
+</nav></header>
+<main>
+  <h1>How to find which mod is crashing Cyberpunk 2077</h1>
+  <p class="lede">The logs don't name anyone and you've got way too many mods to test one at a time. So split them in half instead. It's how I track down problems in my own 400+ mod setup.</p>
+
+  <h2>Why not one by one?</h2>
+  <p>With 200 mods, turning them off one at a time could mean 200 launches, and nobody has that kind of evening. Halve the suspects every launch and it goes 200, 100, 50, 25, 13, 7, 4, 2, 1. About 8 launches.</p>
+
+  <div class="box"><b>Before you start</b>
+  Back up your saves (copy <code>%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077</code> somewhere safe). Also, if you're getting a "REDScript compilation failed" popup or the game just patched, go to <a href="crash-on-launch.html">crashes on launch</a> first. That's usually quicker.</div>
+
+  <h2>The half-split method</h2>
+  <ol class="steps">
+    <li><b>Keep the frameworks on.</b> CET, RED4ext, redscript, ArchiveXL, TweakXL, Codeware and anything most of your mods need stay enabled the whole time. Everything else is a suspect.</li>
+    <li>Disable half of your other mods. In Vortex you select a block of mods, disable them and click Deploy. If you install by hand, move the files to a folder outside the game, something like <code>Desktop\mods-off\</code>.</li>
+    <li>Test the exact thing that crashes, with the same save and the same action. If it crashed getting into a car, get into a car.</li>
+    <li>Still crashing? The culprit is in the half that's still on. No crash means it's in the half you disabled.</li>
+    <li>Repeat with the guilty half until you're down to one mod.</li>
+    <li>Then check that mod's Nexus page for an update, a known bug in the Posts or Bugs tab, or a requirement you're missing.</li>
+  </ol>
+
+  <div class="box warn"><b>Keep requirements with their mods</b>
+  If mod A needs mod B and you only disable B, A will crash the game and you'll be chasing a problem that isn't the real one. When you split, put each mod and the things it requires in the same half.</div>
+
+  <h2>Make every test the same test</h2>
+  <p>This only works if you're comparing like with like. Note exactly when it crashes (loading a save, opening the inventory, a car, a fight) and test that action, not "play for a bit and see". And keep a little list of which mods were on and off for each launch, because by the third round it's really easy to lose track.</p>
+
+  <h2>It works for stutter too</h2>
+  <p>Same idea with a different test. Stand in the same spot, check your FPS with each half disabled and keep following whichever half is slower. That's how you find the one heavy mod in a big list (more on the <a href="stutter-low-fps-mods.html">stutter and low FPS</a> page).</p>
+
+  <h2>Found it. Now what?</h2>
+  <p>Leave it disabled rather than deleting it, so you can turn it back on once the author puts out a fix. If you use Vortex, disable it in Vortex too. Deleting a Vortex-managed mod's files by hand leaves Vortex confused, which is a whole new problem nobody asked for.</p>
+
+  <div class="cta">
+    <b>The full guide</b><br>
+    The PDF covers what to try before you get to splitting: reading the game's crash reports and the RED4ext and CET logs, matching their timestamps to the crash, and a table of the usual suspects for each kind of crash. Vortex fixes, a clean reset that keeps your saves and a one-page reference of every file and log are in there too.<br>
+    <a class="btn" href="https://ko-fi.com/s/e0e1c7c9bf">Get the PDF on Ko-fi</a>
+  </div>
+  <div class="related"><b>More free pages:</b> <a href="crash-on-launch.html">Crashes on launch</a> · <a href="crashes-during-play.html">Crashes during play</a> · <a href="mods-not-working-after-update.html">Mods stopped working after an update</a> · <a href="stutter-low-fps-mods.html">Stutter and low FPS with mods</a> · <a href="vortex-mod-not-working.html">Vortex mod does nothing</a> · <a href="index.html">All Cyberpunk 2077 guides</a></div>
+</main>
+<footer>By Nickfinite1998. Written with some AI help. Not affiliated with CD PROJEKT RED.</footer>
+</body>
+</html>

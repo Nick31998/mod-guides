@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyberpunk 2077 mod installed in Vortex but not working</title>
+<meta name="description" content="Vortex says your Cyberpunk 2077 mod is installed but nothing happens? Also the install error, lightning bolt conflicts and files changed outside Vortex.">
+<link rel="canonical" href="https://nick31998.github.io/mod-guides/cyberpunk/vortex-mod-not-working.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><nav>
+  <a class="home" href="../index.html">Nickfinite1998's mod guides</a>
+  <a href="../cyberpunk/index.html">Cyberpunk 2077</a>
+  <a href="../elden-ring/index.html">Elden Ring</a>
+  <a href="../sskjl/index.html">Suicide Squad</a>
+</nav></header>
+<main>
+  <h1>Cyberpunk 2077 mod installed in Vortex but not working</h1>
+  <p class="lede">Vortex says the mod is installed, you load in, and nothing. Or Vortex refuses to install it in the first place. These are the usual reasons and what to do about each one.</p>
+
+  <h2>The mod is installed but does nothing</h2>
+  <ol class="steps">
+    <li><b>Is it enabled, and did you Deploy?</b> Enabling a mod in Vortex doesn't put its files in the game. You have to click Deploy after enabling. Sounds obvious, and it still catches everyone at least once.</li>
+    <li>Check the requirements are installed and enabled. The mod's Nexus page has a Requirements list, and a mod that needs Cyber Engine Tweaks (CET), RED4ext, redscript, ArchiveXL, TweakXL or Codeware will do nothing (or crash) without them.</li>
+    <li>For CET mods, open the CET overlay in game. That's the key you picked the first time CET started, often Insert or ~. See if the mod's window shows up, or a load error.</li>
+    <li>If the game just patched, the mod itself may be outdated, or a framework it needs is. That's covered on <a href="mods-not-working-after-update.html">mods stopped working after an update</a>.</li>
+  </ol>
+
+  <h2>"Can't figure out how to install this mod"</h2>
+  <p>Open the mod's zip and look at the folders at the top. If they start with <code>archive\</code>, <code>bin\</code>, <code>r6\</code> or <code>red4ext\</code>, the layout is fine and Vortex just doesn't recognise it, so choose to install it anyway. If everything is wrapped in an extra folder first, the files can end up in the wrong place, and the install instructions on the mod page should tell you what to do.</p>
+
+  <h2>File conflicts (the lightning bolt icon)</h2>
+  <p>Two mods ship the same file. Open the conflict and pick which mod wins, usually the newer one or the one whose page says to load it after the other. Leave conflicts unresolved and you don't get to decide which file the game uses, which is a fun mystery you really don't want.</p>
+
+  <div class="box"><b>Texture and clothing mods fighting?</b>
+  <code>.archive</code> mods live in <code>&lt;game&gt;\archive\pc\mod\</code> (<code>&lt;game&gt;</code> = your Cyberpunk 2077 install folder). When two archives change the same game file only one wins, and they load in alphabetical file-name order. That's why some mod pages tell you to rename a file with a prefix. If the author says to, do it.</div>
+
+  <h2>"File changed outside Vortex"</h2>
+  <p>One of the mod's files got edited directly, either by you, a config tool or the mod itself. If you changed it on purpose, keep the change. If not, let Vortex put its own version back.</p>
+
+  <div class="box warn"><b>Don't mix manual installs and Vortex for the same mod</b>
+  If Vortex manages a mod, remove or update it through Vortex. Deleting its files by hand confuses Vortex's deployment and leaves broken entries behind. Need to turn mods off for a test? Disable them in Vortex and Deploy.</div>
+
+  <h2>Still broken?</h2>
+  <p>Enabled, deployed, requirements all there, and it still does nothing or crashes. Then something else is probably getting in the way. The <a href="find-the-broken-mod.html">half-split method</a> works fine with Vortex: select a block of mods, disable them, Deploy, test, and follow whichever half still has the problem.</p>
+
+  <div class="cta">
+    <b>The full guide</b><br>
+    I wrote a longer PDF that also explains how the frameworks fit together, plus launch crashes and REDScript errors, reading crash reports and logs, stutter and input lag, a clean reset that keeps your saves (Vortex purge included) and a one-page reference of every file and log.<br>
+    <a class="btn" href="https://ko-fi.com/s/e0e1c7c9bf">Get the PDF on Ko-fi</a>
+  </div>
+  <div class="related"><b>More free pages:</b> <a href="crash-on-launch.html">Crashes on launch</a> · <a href="crashes-during-play.html">Crashes during play</a> · <a href="find-the-broken-mod.html">Find which mod is broken</a> · <a href="mods-not-working-after-update.html">Mods stopped working after an update</a> · <a href="stutter-low-fps-mods.html">Stutter and low FPS with mods</a> · <a href="index.html">All Cyberpunk 2077 guides</a></div>
+</main>
+<footer>By Nickfinite1998. Written with some AI help. Not affiliated with CD PROJEKT RED.</footer>
+</body>
+</html>

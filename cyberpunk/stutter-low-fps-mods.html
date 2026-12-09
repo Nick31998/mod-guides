@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyberpunk 2077 stutter and low FPS with mods: fixes</title>
+<meta name="description" content="Modded Cyberpunk 2077 stuttering, hitching or laggy? What each kind of mod really costs, and the fixes I'd try in order, from log spam to VRAM and input lag.">
+<link rel="canonical" href="https://nick31998.github.io/mod-guides/cyberpunk/stutter-low-fps-mods.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><nav>
+  <a class="home" href="../index.html">Nickfinite1998's mod guides</a>
+  <a href="../cyberpunk/index.html">Cyberpunk 2077</a>
+  <a href="../elden-ring/index.html">Elden Ring</a>
+  <a href="../sskjl/index.html">Suicide Squad</a>
+</nav></header>
+<main>
+  <h1>Cyberpunk 2077 stutter and low FPS with mods</h1>
+  <p class="lede">The game runs, but since you added mods it hitches, drops frames or just feels laggy. Mods don't all cost the same thing, and once you know which costs what there's a lot less guessing.</p>
+
+  <h2>What each kind of mod costs</h2>
+  <table>
+    <tr><th>Kind of mod</th><th>What it costs</th></tr>
+    <tr><td>Textures, models, clothing (<code>.archive</code> files)</td><td>VRAM and memory, not CPU. Clothing mods you aren't using cost almost nothing until something actually wears them. Big 4K texture packs on an 8 GB graphics card are a classic cause of stutter.</td></tr>
+    <tr><td>Script mods (CET Lua, redscript, RED4ext plugins)</td><td>CPU. A tiny mod that does work every frame, or writes to its log nonstop, can cause hitches on its own.</td></tr>
+  </table>
+  <p>That's why a huge pile of clothing mods can run fine while one small script mod wrecks your frame times. The kind of mods you have matters more than how many.</p>
+
+  <h2>Fixes, in the order I'd try them</h2>
+  <ol class="steps">
+    <li><b>Look for log spam.</b> Open <code>&lt;game&gt;\bin\x64\plugins\cyber_engine_tweaks\scripting.log</code> and the logs in each CET mod's folder (<code>&lt;game&gt;</code> = your Cyberpunk 2077 install folder). If one of them grows by hundreds of lines a minute, that mod is busy all the time. Update it, change its settings or take it out.</li>
+    <li>If your card has 8 GB of VRAM or less, bring that down. Put texture quality on High instead of Ultra, use fewer 4K texture packs and lower crowd density (more NPCs means more models in memory).</li>
+    <li>For input lag, turn VSync off and NVIDIA Reflex on (with Boost) if your card has it. Leave Frame Generation off if the game feels floaty, because frame generation adds latency.</li>
+    <li>Hitching when you get into a car or enter a new area? Vehicle, traffic, NPC-spawning and "streaming" tweak mods are where I'd look first.</li>
+    <li>Check your refresh rate in Windows Settings, System, Display, Advanced display. Monitors often ship running at 60 Hz even when they can do a lot more. Takes ten seconds and catches a surprising number of people.</li>
+    <li><b>Split to find the heavy mod.</b> Stand in the same spot and compare FPS with half your mods off, then the other half, and keep following the slower half. Same idea as the <a href="find-the-broken-mod.html">half-split method</a> for crashes.</li>
+  </ol>
+
+  <div class="box"><b>Before you blame mods</b>
+  Close overlays and background apps (recorders, RGB software, Android emulators) and update your graphics driver. If you can, try the same spot once with no mods at all. Some "mod stutter" is just the game.</div>
+
+  <h2>Random crashes after a long session</h2>
+  <p>These often have the same root as stutter, which is memory. Too many heavy texture and model mods for your VRAM, or a mod that keeps spawning things and never cleans up after itself. The VRAM fixes above help with both. If it's actually crashing, the <a href="crashes-during-play.html">crashes during play</a> page is the better place to start.</p>
+
+  <div class="box warn"><b>Editing settings by hand?</b>
+  The settings file is <code>%LOCALAPPDATA%\CD Projekt Red\Cyberpunk 2077\UserSettings.json</code>. Only touch it with the game closed, and back it up first. Honestly the in-game menu is the safer way to do everything on this page.</div>
+
+  <div class="cta">
+    <b>The full guide</b><br>
+    My PDF guide has this next to everything else that goes wrong with a modded install: launch crashes and REDScript errors, reading crash reports, getting mods working after a patch, Vortex problems, a clean reset that keeps your saves and a one-page reference of every file and log.<br>
+    <a class="btn" href="https://ko-fi.com/s/e0e1c7c9bf">Get the PDF on Ko-fi</a>
+  </div>
+  <div class="related"><b>More free pages:</b> <a href="crash-on-launch.html">Crashes on launch</a> · <a href="crashes-during-play.html">Crashes during play</a> · <a href="find-the-broken-mod.html">Find which mod is broken</a> · <a href="mods-not-working-after-update.html">Mods stopped working after an update</a> · <a href="vortex-mod-not-working.html">Vortex mod does nothing</a> · <a href="index.html">All Cyberpunk 2077 guides</a></div>
+</main>
+<footer>By Nickfinite1998. Written with some AI help. Not affiliated with CD PROJEKT RED.</footer>
+</body>
+</html>

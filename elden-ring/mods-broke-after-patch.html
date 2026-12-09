@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elden Ring mods stopped working after a patch: what to do</title>
+<meta name="description" content="Elden Ring updated and now your mods crash or do nothing? Which kinds of mod break after a patch, how to get them working again and how to stop surprise updates.">
+<link rel="canonical" href="https://nick31998.github.io/mod-guides/elden-ring/mods-broke-after-patch.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><nav>
+  <a class="home" href="../index.html">Nickfinite1998's mod guides</a>
+  <a href="../cyberpunk/index.html">Cyberpunk 2077</a>
+  <a href="../elden-ring/index.html">Elden Ring</a>
+  <a href="../sskjl/index.html">Suicide Squad</a>
+</nav></header>
+<main>
+  <h1>Elden Ring mods stopped working after a patch: what to do</h1>
+  <p class="lede">It all worked yesterday, Steam updated the game overnight, and now it crashes or your mods don't do anything. Annoying, but pretty normal after a patch, and it's usually fixable without losing anything.</p>
+
+  <h2>Back up your save first</h2>
+  <p>Before you touch any mods, copy <code>%APPDATA%\EldenRing\&lt;long number&gt;\</code> somewhere safe (the number is your Steam ID). That's where <code>ER0000.sl2</code> lives, plus <code>ER0000.co2</code> if you use Seamless Co-op.</p>
+
+  <h2>Which mods break after a patch</h2>
+  <p>Not every mod cares about game updates. It mostly comes down to what kind of mod it is.</p>
+  <p>DLL mods (uncappers, camera, map and summon mods) <b>often break</b>. They look for specific code in the game's exe and patches move it around, so you get "Could not find signature!", a crash, or a feature that has quietly stopped working.</p>
+  <p><code>regulation.bin</code> mods and overhauls <b>usually break</b>. That file holds the game's data and has to match the game version. A mismatched one is the most common reason for crashing at startup or on the title screen.</p>
+  <p>Seamless Co-op often needs an update too, and everyone in your group has to update together. Asset mods (armor and weapon looks, textures, UI) are usually fine, and so are Mod Engine 2 and Elden Mod Loader themselves. Mod Engine 2 isn't being updated anymore though, so if a future patch does break it, its successor is called me3.</p>
+  <p>Your game version is on the title screen, bottom right. Compare it with what each mod page says it supports.</p>
+
+  <h2>Getting back up and running</h2>
+  <ol class="steps">
+    <li><b>Update one mod at a time,</b> starting with the ones you can't play without, and test after each one. If you update everything at once and it still crashes, you're back to guessing.</li>
+    <li>Anything that isn't updated yet, disable it rather than deleting it. In <code>config_eldenring.toml</code> put <code>#</code> at the start of its line, or set <code>enabled = false</code> on a file mod's entry. Putting it back later takes seconds.</li>
+    <li>Check the mod's Posts tab on Nexus. Other players will be reporting the same problem there, and it's usually the first place you hear whether an update is on the way or there's a temporary fix.</li>
+    <li>If something you rely on won't be updated any time soon, you can play that setup unmodded for a while or keep an eye on the mod page.</li>
+  </ol>
+
+  <div class="box"><b>Stop surprise updates</b>
+  Steam → right-click Elden Ring → Properties → Updates → "Only update this game when I launch it". Next time a patch comes out, check your important mods support it before you let it run.</div>
+
+  <div class="box warn"><b>Playing online while you wait</b>
+  Most mod setups launch the game with anti-cheat off, so they're offline only. Taking modded files online can get your account soft-banned. If you want to play online while the mods catch up, use the normal Steam launch with mods fully removed or disabled.</div>
+
+  <h2>A habit worth picking up</h2>
+  <p>I'd keep a plain text file with one line per change, something like "Dec 4: added a map mod, game freezes at the title screen." After a patch it tells you exactly which mods you have and which one you touched last.</p>
+
+  <div class="cta">
+    <b>The full guide</b><br>
+    There's a 12-page PDF version too. It adds a clean reset that gets you back to a working game without losing your saves, the half-split method for finding a bad mod in a few tests, reading crashes and logs, Seamless Co-op and overhaul setups, and a quick reference of every file and folder.<br>
+    <a class="btn" href="https://ko-fi.com/s/726dd0f5a2">Get the PDF on Ko-fi</a>
+  </div>
+  <div class="related"><b>More free pages:</b> <a href="could-not-find-signature.html">"Could not find signature!" error</a> · <a href="regulation-bin-conflicts.html">regulation.bin conflicts</a> · <a href="wont-launch.html">Modded Elden Ring won't launch</a> · <a href="seamless-coop-not-working.html">Seamless Co-op not working</a> · <a href="index.html">All Elden Ring guides</a></div>
+</main>
+<footer>By Nickfinite1998. Written with some AI help. Not affiliated with FromSoftware or Bandai Namco.</footer>
+</body>
+</html>

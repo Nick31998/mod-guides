@@ -1,0 +1,26 @@
+/* Nickfinite1998 free guides - shared style (owned by the main session; game agents don't edit this) */
+:root { --ink:#1b1d23; --muted:#5b6070; --accent:#d1157f; --accent2:#1f9d8f; --soft:#f4f5f8; --line:#dfe2ea; --max:760px; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); font-size: 17px; line-height: 1.6; background: #fff; }
+header.site { background: #15121b; color: #fff; padding: 14px 20px; }
+header.site a { color: #fff; text-decoration: none; font-weight: 700; }
+header.site nav { max-width: var(--max); margin: 0 auto; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+header.site nav a.home { margin-right: auto; color: #ff5fae; }
+main { max-width: var(--max); margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+.lede { font-size: 19px; color: var(--muted); margin: 0 0 22px; }
+h2 { font-size: 23px; margin: 32px 0 8px; padding-bottom: 4px; border-bottom: 3px solid var(--accent); }
+h3 { font-size: 18px; margin: 22px 0 6px; color: var(--accent); }
+a { color: var(--accent); }
+code { font-family: Consolas, monospace; font-size: 14px; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; word-break: break-word; }
+.box { border-left: 4px solid var(--accent2); background: #eef8f6; padding: 10px 14px; margin: 16px 0; }
+.box.warn { border-left-color: var(--accent); background: #fdf0f7; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 15px; }
+th { background: #1b1d23; color: #fff; text-align: left; padding: 7px 9px; }
+td { border-bottom: 1px solid var(--line); padding: 6px 9px; vertical-align: top; }
+ol.steps li, ul li { margin-bottom: 6px; }
+.cta { margin: 36px 0 10px; padding: 18px 20px; border-radius: 10px; background: #15121b; color: #fff; }
+.cta a.btn { display: inline-block; margin-top: 8px; background: #ff5e5b; color: #fff; font-weight: 700; padding: 9px 16px; border-radius: 8px; text-decoration: none; }
+.related { margin-top: 26px; font-size: 15px; }
+footer { max-width: var(--max); margin: 0 auto; padding: 20px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+.box > b:first-child { display: block; margin-bottom: 2px; }

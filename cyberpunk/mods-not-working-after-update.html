@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyberpunk 2077 mods stopped working after an update</title>
+<meta name="description" content="Cyberpunk 2077 patched and now your mods are broken? Why that happens, what to update first, and which kinds of mods usually make it through a game update.">
+<link rel="canonical" href="https://nick31998.github.io/mod-guides/cyberpunk/mods-not-working-after-update.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><nav>
+  <a class="home" href="../index.html">Nickfinite1998's mod guides</a>
+  <a href="../cyberpunk/index.html">Cyberpunk 2077</a>
+  <a href="../elden-ring/index.html">Elden Ring</a>
+  <a href="../sskjl/index.html">Suicide Squad</a>
+</nav></header>
+<main>
+  <h1>Cyberpunk 2077 mods stopped working after an update</h1>
+  <p class="lede">Everything worked yesterday, the game patched overnight, and now half your mods are dead or it won't even start. That's normal, and you can usually fix it without starting over.</p>
+
+  <h2>Why a patch breaks mods</h2>
+  <p>Patches change the game's code, so anything hooking into that code needs an update from its author. In Cyberpunk most mods sit on top of a few frameworks: Cyber Engine Tweaks (CET), RED4ext, redscript, ArchiveXL, TweakXL and Codeware. Those are tied to the game version. One of them breaks and every mod built on it breaks with it, which is why a single update seems to kill twenty mods at once. The upside is it works in reverse too. Fix the frameworks and a lot of those twenty come back by themselves.</p>
+
+  <h2>The quickest way back into the game</h2>
+  <ol class="steps">
+    <li>Back up your saves. Copy <code>%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077</code> somewhere safe and put the date in the folder name.</li>
+    <li><b>Update the frameworks</b> to versions released <i>after</i> the patch. That's CET, RED4ext, redscript, ArchiveXL, TweakXL, Codeware and Input Loader. If one hasn't been updated yet, you either wait or roll the game back (if your store lets you). Nothing built on that framework will work until it's out.</li>
+    <li>Launch and work through the popups. Script compile errors like "REDScript compilation failed" name the outdated mod. Update or disable each one and launch again.</li>
+    <li>Go through the rest of your mods by type (see below) and test the stuff you actually use.</li>
+    <li>Anything that still has no update, disable it instead of uninstalling. Have a look at its Nexus Posts and Bugs tabs too, since other players will be reporting the same thing.</li>
+  </ol>
+
+  <h2>What usually survives a patch</h2>
+  <p>Frameworks and RED4ext plugins (the DLLs) usually break and need an update. CET Lua and redscript mods are often fine once the frameworks are updated, though some need their own update. ArchiveXL and TweakXL content like new items and clothes is usually fine, and texture and model archives almost always survive.</p>
+
+  <div class="box warn"><b>Don't reinstall the game</b>
+  If something looks damaged, verify or repair the game files instead (Steam: Properties, Installed Files, Verify integrity). It's quicker and leaves your mod files alone.</div>
+
+  <h2>Stop it happening by surprise</h2>
+  <p>A game patch is the most common reason a working mod setup suddenly breaks. On Steam, right-click the game, go to Properties, Updates, and pick "Only update this game when I launch it". Then when a patch comes out, wait until your frameworks have been updated for it before letting the game update. Waiting a bit is a lot less work than fixing it all afterwards.</p>
+
+  <div class="cta">
+    <b>The full guide</b><br>
+    In the PDF I also cover blocking updates on GOG and Epic, reading crash reports and logs, finding a bad mod fast, stutter and input lag, Vortex problems, a clean reset that keeps your saves and a one-page reference of every file and log.<br>
+    <a class="btn" href="https://ko-fi.com/s/e0e1c7c9bf">Get the PDF on Ko-fi</a>
+  </div>
+  <div class="related"><b>More free pages:</b> <a href="crash-on-launch.html">Crashes on launch</a> · <a href="crashes-during-play.html">Crashes during play</a> · <a href="find-the-broken-mod.html">Find which mod is broken</a> · <a href="stutter-low-fps-mods.html">Stutter and low FPS with mods</a> · <a href="vortex-mod-not-working.html">Vortex mod does nothing</a> · <a href="index.html">All Cyberpunk 2077 guides</a></div>
+</main>
+<footer>By Nickfinite1998. Written with some AI help. Not affiliated with CD PROJEKT RED.</footer>
+</body>
+</html>

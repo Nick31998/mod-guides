@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyberpunk 2077 keeps crashing mid-game with mods</title>
+<meta name="description" content="Modded Cyberpunk 2077 crashing while you play? Where the crash reports and logs are, what they can (and can't) tell you, and how to get it down to one mod.">
+<link rel="canonical" href="https://nick31998.github.io/mod-guides/cyberpunk/crashes-during-play.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><nav>
+  <a class="home" href="../index.html">Nickfinite1998's mod guides</a>
+  <a href="../cyberpunk/index.html">Cyberpunk 2077</a>
+  <a href="../elden-ring/index.html">Elden Ring</a>
+  <a href="../sskjl/index.html">Suicide Squad</a>
+</nav></header>
+<main>
+  <h1>Cyberpunk 2077 keeps crashing mid-game with mods</h1>
+  <p class="lede">It boots fine, you play for a while, and then you're staring at your desktop. This page is about getting from "it crashed" to one mod you can actually suspect.</p>
+
+  <p><code>&lt;game&gt;</code> below is your Cyberpunk 2077 install folder. And before you start changing things, back up your saves by copying <code>%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077</code> somewhere safe.</p>
+
+  <h2>Step 1: what were you doing?</h2>
+  <p>Getting into a car, opening a menu, loading a save, fighting one kind of enemy? When a crash is tied to one action, the mods that touch that action are where you start. Crashes in vehicles point at vehicle, driving, traffic and companion mods. Crashes in menus point at UI, inventory and item-adding mods. You get the idea.</p>
+  <p>Write down what you were doing and roughly what time it was. The time comes in handy in a minute.</p>
+
+  <h2>Step 2: the crash report (don't expect much)</h2>
+  <p>The game keeps its own crash reports in <code>%LOCALAPPDATA%\REDEngine\ReportQueue\</code>, one folder per crash with the date and time in the name. The <code>stacktrace.txt</code> inside usually just says "access violation", which tells you it crashed and nothing about why.</p>
+  <p><code>&lt;game&gt;\red4ext\logs\</code> is often more useful, so look there for a log written around the crash time. If a mod's DLL name shows up in the crash lines, that mod is your suspect. If all you get is <code>Cyberpunk2077.exe+0x...</code>, the crash happened in the game's own code, but a script mod can still be behind that, so don't rule mods out yet.</p>
+
+  <h2>Step 3: line up the timestamps</h2>
+  <p>Open <code>&lt;game&gt;\bin\x64\plugins\cyber_engine_tweaks\scripting.log</code> and the logs of your CET mods (each one keeps its log in its own folder under <code>...\cyber_engine_tweaks\mods\</code>). Find the lines from just before the time you wrote down. Whichever mod did something last before the crash is the first one I'd test.</p>
+
+  <div class="box"><b>Random crashes after a long session?</b>
+  Those are often memory. Either too many heavy texture and model mods for your graphics card's VRAM, or a mod that keeps spawning things and never cleans them up. The <a href="stutter-low-fps-mods.html">stutter and low FPS</a> page has the VRAM fixes.</div>
+
+  <h2>Step 4: the logs say nothing, so split</h2>
+  <p>Sometimes nothing in the logs names anyone. Turning mods off one at a time is the slow way. Use the <a href="find-the-broken-mod.html">half-split method</a> instead: frameworks stay on, half of everything else goes off, you test the exact action that crashes and keep following the guilty half. With 200 mods that's about 8 launches.</p>
+
+  <h2>Step 5: you've got a name</h2>
+  <ol class="steps">
+    <li>Look for an update on the mod's Nexus page, and check its Posts and Bugs tabs too. If it's a real bug, other players are usually reporting it already.</li>
+    <li>Check its Requirements list. A missing or outdated requirement can look exactly like the mod itself being broken.</li>
+    <li>No fix yet? Disable it rather than uninstalling it, so you can switch it back on later.</li>
+  </ol>
+
+  <div class="box warn"><b>Only crashes when you load a save?</b>
+  A common cause is a mod you removed while that save still has its data in it. The other usual suspects are ArchiveXL and TweakXL content mods, and outdated frameworks.</div>
+
+  <div class="cta">
+    <b>The full guide</b><br>
+    There's a PDF version with the complete "when it crashes, suspect these" table for every common crash moment. It also has launch crashes, stutter and input lag, getting everything working again after a patch, Vortex problems, a clean reset that keeps your saves and a one-page reference of every file and log.<br>
+    <a class="btn" href="https://ko-fi.com/s/e0e1c7c9bf">Get the PDF on Ko-fi</a>
+  </div>
+  <div class="related"><b>More free pages:</b> <a href="crash-on-launch.html">Crashes on launch</a> · <a href="find-the-broken-mod.html">Find which mod is broken</a> · <a href="mods-not-working-after-update.html">Mods stopped working after an update</a> · <a href="stutter-low-fps-mods.html">Stutter and low FPS with mods</a> · <a href="vortex-mod-not-working.html">Vortex mod does nothing</a> · <a href="index.html">All Cyberpunk 2077 guides</a></div>
+</main>
+<footer>By Nickfinite1998. Written with some AI help. Not affiliated with CD PROJEKT RED.</footer>
+</body>
+</html>

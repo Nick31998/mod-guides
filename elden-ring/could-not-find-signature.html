@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elden Ring "Could not find signature!" error: how to fix it</title>
+<meta name="description" content="Getting &quot;Could not find signature!&quot; in modded Elden Ring? A DLL mod doesn't match your game version. How to find which one it is and get it working again.">
+<link rel="canonical" href="https://nick31998.github.io/mod-guides/elden-ring/could-not-find-signature.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><nav>
+  <a class="home" href="../index.html">Nickfinite1998's mod guides</a>
+  <a href="../cyberpunk/index.html">Cyberpunk 2077</a>
+  <a href="../elden-ring/index.html">Elden Ring</a>
+  <a href="../sskjl/index.html">Suicide Squad</a>
+</nav></header>
+<main>
+  <h1>Elden Ring "Could not find signature!" error: what it means and how to fix it</h1>
+  <p class="lede">It sounds scary, but it's usually an easy one. A DLL mod can't find the bit of game code it was built to hook, and nearly every time that's because the mod and your game version don't match.</p>
+
+  <h2>What the error actually means</h2>
+  <p>There are three kinds of Elden Ring mods. DLL mods (code), file mods (looks, textures, UI) and <code>regulation.bin</code> mods (game data). This error comes from the DLL ones. Things like FPS and limit uncappers, camera fixes, map mods and summon tweaks search the game's exe for specific code and hook into it, and that search pattern is what the error calls the "signature".</p>
+  <p>A patch can move or change that code. The mod goes looking, comes up empty and tells you so. So your setup isn't really broken, the mod is just saying it was built for a different version of the game.</p>
+
+  <h2>How to fix it</h2>
+  <ol class="steps">
+    <li><b>Back up your save first.</b> It's in <code>%APPDATA%\EldenRing\&lt;long number&gt;\</code>. Copy the whole folder somewhere safe.</li>
+    <li>Check your game version. It's on the title screen in the bottom right corner (write it down, you'll want it when you look at mod pages).</li>
+    <li>Work out which mod is throwing it. Sometimes the error names the mod. If it doesn't, think about which DLL mods you've got, since uncappers, camera, map and summon mods are the usual ones. A lot of DLL mods also write a <code>.log</code> file next to their DLL, and Elden Mod Loader writes <code>mod_loader_log.txt</code> in <code>&lt;game&gt;\mods\</code>. Check the last few lines.</li>
+    <li><b>Update that mod.</b> Grab the newest version from its page and make sure it supports your game version. Most of the time that's all it takes.</li>
+    <li>Have a look at the Posts tab on its Nexus page too. After a patch there are almost always other players reporting the same thing, and it's often where you find out if an update is coming or if there's a temporary fix.</li>
+    <li>Some mods need to be the last entry in <code>external_dlls</code> in <code>config_eldenring.toml</code>, so try moving it to the end of the list and test again.</li>
+    <li>And read the mod's install notes. A few DLL mods only work through Elden Mod Loader (a <code>dinput8.dll</code> in the game folder that loads every DLL in <code>&lt;game&gt;\mods\</code>), not Mod Engine 2.</li>
+  </ol>
+
+  <h2>No update yet? Switch it off, don't delete it</h2>
+  <p>If the mod hasn't caught up with your patch, disable it until it does. In <code>config_eldenring.toml</code> you can put <code>#</code> at the start of its line in <code>external_dlls</code>, or just take it out of the list. With Elden Mod Loader, move the DLL out of <code>&lt;game&gt;\mods\</code> into a folder somewhere outside the game. When the update lands, putting it back takes ten seconds.</p>
+  <p>If it's a mod you really can't play without, it might be worth playing that setup unmodded for a bit, or keeping an eye on the mod page for a fix.</p>
+
+  <div class="box"><b>Stop it happening again next patch</b>
+  Steam → right-click Elden Ring → Properties → Updates → "Only update this game when I launch it". Then when a patch comes out you can check your important mods support it before you let the update run.</div>
+
+  <div class="box warn"><b>Don't go online to "fix" it</b>
+  Most mod setups run the game with anti-cheat off, so they're offline only, and taking modified files online can get your account soft-banned. If you want to play online while you wait for updates, use the normal Steam launch with your mods removed or disabled.</div>
+
+  <div class="cta">
+    <b>The full guide</b><br>
+    I put everything in a 12-page PDF. On top of this it covers what usually breaks after a patch for each type of mod, crashes and freezes, a half-split method for tracking down a bad mod quickly, Seamless Co-op, overhauls, and a clean reset that keeps your saves.<br>
+    <a class="btn" href="https://ko-fi.com/s/726dd0f5a2">Get the PDF on Ko-fi</a>
+  </div>
+  <div class="related"><b>More free pages:</b> <a href="wont-launch.html">Modded Elden Ring won't launch</a> · <a href="mods-broke-after-patch.html">Mods broke after a patch</a> · <a href="seamless-coop-not-working.html">Seamless Co-op not working</a> · <a href="regulation-bin-conflicts.html">regulation.bin conflicts</a> · <a href="index.html">All Elden Ring guides</a></div>
+</main>
+<footer>By Nickfinite1998. Written with some AI help. Not affiliated with FromSoftware or Bandai Namco.</footer>
+</body>
+</html>

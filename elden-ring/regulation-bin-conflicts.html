@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elden Ring regulation.bin conflicts: why two mods won't stack</title>
+<meta name="description" content="Two Elden Ring mods both ship a regulation.bin and one stops working, or the game crashes at startup? Why only one can be active and what you can do about it.">
+<link rel="canonical" href="https://nick31998.github.io/mod-guides/elden-ring/regulation-bin-conflicts.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><nav>
+  <a class="home" href="../index.html">Nickfinite1998's mod guides</a>
+  <a href="../cyberpunk/index.html">Cyberpunk 2077</a>
+  <a href="../elden-ring/index.html">Elden Ring</a>
+  <a href="../sskjl/index.html">Suicide Squad</a>
+</nav></header>
+<main>
+  <h1>Elden Ring regulation.bin conflicts: why two mods won't stack</h1>
+  <p class="lede">You put a drop-rate tweak on top of an overhaul and now one of them does nothing, or the game crashes on the title screen. It comes down to one file.</p>
+
+  <h2>What regulation.bin is</h2>
+  <p><code>regulation.bin</code> holds the game's data, so things like stats and drop rates. Overhauls, stat and drop-rate changes and randomizers all work by shipping their own edited copy of it, which goes in Mod Engine 2's <code>mod</code> folder. Big overhauls like Elden Ring Reforged and The Convergence ship one as well (along with a lot of other files).</p>
+
+  <h2>Only one can be active</h2>
+  <p>Mod Engine 2 doesn't combine <code>regulation.bin</code> files, so <b>only one can be active</b>. If two mods ship one, only one of them takes effect and the other can break in odd ways. Small mods count too. A tiny "better drop rates" mod replaces the whole file the same way a full overhaul does, so it clashes with the overhaul.</p>
+  <p>You can't combine two overhauls without merging them by hand, so pick one.</p>
+
+  <h2>What you can do about it</h2>
+  <ol class="steps">
+    <li>See if the small mod has a version made for your overhaul. Some data mods offer one, so check the mod page and its Files tab.</li>
+    <li>Look for a DLL version. Some mods have one that makes the same changes at runtime instead of shipping a <code>regulation.bin</code>. Then you don't end up with two mods that each want their own file, which is why it's usually the safer pick.</li>
+    <li>Merging is possible but fragile. Parameter tools like Smithbox can merge changes into one file, but you'll have to redo it after every game or mod update. For most players, just choosing one overhaul is less hassle.</li>
+  </ol>
+
+  <div class="box warn"><b>Don't hand-edit regulation.bin unless you know the tools</b>
+  Hand-edited regulation files are a common cause of startup crashes. If you're not already comfortable with parameter editors, I'd take the DLL route or just pick one mod.</div>
+
+  <h2>Crashing at startup? Check the version</h2>
+  <p>Every <code>regulation.bin</code> is built for one game version. If the game updated and the mod didn't, it crashes, usually at startup or on the title screen, and that's the most common startup crash in modded Elden Ring. You'll find your game version on the title screen in the bottom right. Check the mod page for a release that matches, ideally before you let Steam update the game. There's more on this in <a href="mods-broke-after-patch.html">mods stopped working after a patch</a>.</p>
+
+  <h2>Running an overhaul safely</h2>
+  <p>Follow its install guide exactly. Most overhauls expect a specific loader setup and plenty of them ship a ready-made Mod Engine folder.</p>
+  <p>Give each overhaul its own save, too. Many of them change items and progression in ways that don't carry back cleanly to the normal game, so back up <code>%APPDATA%\EldenRing\&lt;long number&gt;\</code> before you start.</p>
+  <ul>
+    <li>If you play Seamless Co-op, the same one-file limit applies there, and every player needs the same <code>regulation.bin</code> mod.</li>
+    <li><b>Stay offline.</b> Modded setups run with anti-cheat off, and taking modified files online can get your account soft-banned.</li>
+  </ul>
+
+  <div class="cta">
+    <b>Want the longer version?</b><br>
+    I put the rest in a 12-page PDF. It also covers giving each overhaul its own Seamless save, the half-split method for finding which mod is breaking things, crashes and logs, launch problems, and getting everything back after a patch.<br>
+    <a class="btn" href="https://ko-fi.com/s/726dd0f5a2">Get the PDF on Ko-fi</a>
+  </div>
+  <div class="related"><b>More free pages:</b> <a href="mods-broke-after-patch.html">Mods broke after a patch</a> · <a href="wont-launch.html">Modded Elden Ring won't launch</a> · <a href="seamless-coop-not-working.html">Seamless Co-op not working</a> · <a href="could-not-find-signature.html">"Could not find signature!" error</a> · <a href="index.html">All Elden Ring guides</a></div>
+</main>
+<footer>By Nickfinite1998. Written with some AI help. Not affiliated with FromSoftware or Bandai Namco.</footer>
+</body>
+</html>

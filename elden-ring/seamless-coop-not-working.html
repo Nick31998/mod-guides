@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elden Ring Seamless Co-op not working: common errors and fixes</title>
+<meta name="description" content="Seamless Co-op not working? Fixes for &quot;No session found&quot;, &quot;Unable to join session&quot;, missing ersc.dll, error 740 and saves, from the docs.">
+<link rel="canonical" href="https://nick31998.github.io/mod-guides/elden-ring/seamless-coop-not-working.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><nav>
+  <a class="home" href="../index.html">Nickfinite1998's mod guides</a>
+  <a href="../cyberpunk/index.html">Cyberpunk 2077</a>
+  <a href="../elden-ring/index.html">Elden Ring</a>
+  <a href="../sskjl/index.html">Suicide Squad</a>
+</nav></header>
+<main>
+  <h1>Elden Ring Seamless Co-op not working? Common errors and fixes</h1>
+  <p class="lede">Can't find your friend's session, can't join, or the launcher won't even start? Most Seamless problems come down to a handful of things, and the basics below sort out most of them.</p>
+
+  <div class="box"><b>Where this comes from</b>
+  These fixes come from the official Seamless Co-op documentation and FAQ (ersc-docs.github.io), not from my own testing. Seamless changes between versions, so if something here doesn't match what you're seeing, check the docs too.</div>
+
+  <h2>Check the basics first</h2>
+  <p>Launch it with <code>ersc_launcher.exe</code> from the game folder, where it sits next to the <code>SeamlessCoop</code> folder. Not from your Downloads folder, and not from inside the zip.</p>
+  <p>Everyone in the session needs the exact same password. You set it as <code>cooppassword</code> in the Seamless settings .ini inside the <code>SeamlessCoop</code> folder.</p>
+  <p>Versions have to line up too. Every player needs the same Elden Ring version (title screen, bottom right), the same Seamless version and the same gameplay mods. Visual-only mods can differ.</p>
+  <p><b>Character missing?</b> Seamless uses its own save, <code>ER0000.co2</code>, while the normal game uses <code>ER0000.sl2</code>. To bring your normal character over, copy <code>ER0000.sl2</code> (it's in <code>%APPDATA%\EldenRing\&lt;long number&gt;\</code>) and rename the copy to <code>ER0000.co2</code>. Back up the folder before you do it.</p>
+
+  <h2>Common errors</h2>
+  <table>
+    <tr><th>Error</th><th>What to try</th></tr>
+    <tr><td>"No session found"</td><td>Make sure the passwords match and restart the game. Use the Tiny Great Pot first, then the Effigy of Malenia. After that, check versions match, check firewall and antivirus, and turn off other games' anti-cheat (Riot Vanguard, for example).</td></tr>
+    <tr><td>"Unable to join session"</td><td>Make sure you haven't blocked each other on Steam. Then firewall and antivirus. Try with your VPN on or off, and restart your router.</td></tr>
+    <tr><td>"Inappropriate activity detected"</td><td>Your antivirus stopped Seamless from starting. Add an exclusion for the game folder and <code>ersc.dll</code>.</td></tr>
+    <tr><td>Failed to find <code>ersc.dll</code></td><td>Update the launcher and whitelist the game folder. Also right-click <code>ersc.dll</code> → Properties and click "Unblock" if it's there.</td></tr>
+    <tr><td>Error 740</td><td>Run <code>ersc_launcher.exe</code> as administrator.</td></tr>
+  </table>
+
+  <h2>Crashing with Seamless?</h2>
+  <p>According to the Seamless FAQ, most crashes aren't actually caused by Seamless. Their suggested first steps are verifying the game files in Steam, turning off ray tracing, and closing overlays like Afterburner/RivaTuner, the Discord overlay and Overwolf. If you run other mods alongside Seamless, look at those next.</p>
+
+  <h2>Seamless stopped working after a game patch</h2>
+  <p>It often needs an update after an Elden Ring patch, and everyone in your group has to update together. More on that in <a href="mods-broke-after-patch.html">mods stopped working after a patch</a>.</p>
+
+  <div class="box warn"><b>Back up before joining someone further ahead</b>
+  The Seamless FAQ warns that some story progress can carry over between worlds. Back up your <code>.co2</code> save before you join a session where the host is somewhere very different in the story.</div>
+
+  <div class="cta">
+    <b>The full guide</b><br>
+    I've got a 12-page PDF that goes further. It covers running Seamless alongside other mods through Mod Engine 2, keeping separate saves for different modded setups, overhauls in co-op, and general crash and launch fixes.<br>
+    <a class="btn" href="https://ko-fi.com/s/726dd0f5a2">Get the PDF on Ko-fi</a>
+  </div>
+  <div class="related"><b>More free pages:</b> <a href="wont-launch.html">Modded Elden Ring won't launch</a> · <a href="could-not-find-signature.html">"Could not find signature!" error</a> · <a href="mods-broke-after-patch.html">Mods broke after a patch</a> · <a href="regulation-bin-conflicts.html">regulation.bin conflicts</a> · <a href="index.html">All Elden Ring guides</a></div>
+</main>
+<footer>By Nickfinite1998. Written with some AI help. Not affiliated with FromSoftware or Bandai Namco.</footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modded Cyberpunk 2077 crashes on launch or won't start</title>
+<meta name="description" content="Modded Cyberpunk 2077 crashes on launch, won't start or shows REDScript compilation failed? The order I check things in. No reinstall needed.">
+<link rel="canonical" href="https://nick31998.github.io/mod-guides/cyberpunk/crash-on-launch.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><nav>
+  <a class="home" href="../index.html">Nickfinite1998's mod guides</a>
+  <a href="../cyberpunk/index.html">Cyberpunk 2077</a>
+  <a href="../elden-ring/index.html">Elden Ring</a>
+  <a href="../sskjl/index.html">Suicide Squad</a>
+</nav></header>
+<main>
+  <h1>Modded Cyberpunk 2077 crashes on launch or won't start</h1>
+  <p class="lede">The game closes before you ever see the menu, or an error pops up and it quits. This is the order I go through on my own 400+ mod install, quickest fixes at the top.</p>
+
+  <p>Wherever you see <code>&lt;game&gt;</code> below, that's your Cyberpunk 2077 install folder (the one with <code>bin</code>, <code>archive</code> and <code>r6</code> in it).</p>
+
+  <h2>Back up your saves before anything else</h2>
+  <p>It takes two minutes. Paste <code>%USERPROFILE%\Saved Games\CD Projekt Red\Cyberpunk 2077</code> into the File Explorer address bar, copy the whole folder somewhere safe and put the date in its name. Pulling mods out usually doesn't hurt a save, but with a backup you never have to find out the hard way.</p>
+
+  <h2>What to check, in order</h2>
+  <ol class="steps">
+    <li>If there's a popup, actually read it. "REDScript compilation failed" and messages like it name the script file and the mod that failed. That mod is either outdated or missing something it needs, so update it or disable it and launch again.</li>
+    <li><b>Did the game just update?</b> Then it's almost certainly a framework. Cyber Engine Tweaks (CET), RED4ext, redscript, ArchiveXL, TweakXL and Codeware all need versions released <i>after</i> the patch, so go and update them. There's a separate page on this: <a href="mods-not-working-after-update.html">mods stopped working after an update</a>.</li>
+    <li>Go through whatever you installed recently. Open each one's Nexus page and look at the Requirements list. A missing requirement is the number one cause of launch crashes right after you add something new.</li>
+    <li>Open the newest log and start from the bottom. You're looking for "error", "failed" or a mod name near the end. These are the ones worth opening:</li>
+  </ol>
+
+  <table>
+    <tr><th>Log</th><th>What it tells you</th></tr>
+    <tr><td><code>&lt;game&gt;\r6\logs\redscript_rCURRENT.log</code></td><td>Script compile errors (what the REDScript popup is complaining about)</td></tr>
+    <tr><td><code>&lt;game&gt;\red4ext\logs\</code></td><td>RED4ext and its plugins (ArchiveXL, TweakXL, Codeware) that failed to load</td></tr>
+    <tr><td><code>&lt;game&gt;\bin\x64\plugins\cyber_engine_tweaks\cyber_engine_tweaks.log</code></td><td>Whether CET started at all</td></tr>
+  </table>
+
+  <p>Sometimes none of that points anywhere and the logs just won't name the culprit. At that point I stop reading and start splitting. The <a href="find-the-broken-mod.html">half-split method</a> finds the bad mod in a handful of launches, even with hundreds of mods.</p>
+
+  <div class="box warn"><b>Hold off on reinstalling</b>
+  Verify or repair the game files first (Steam: Properties, Installed Files, Verify integrity. GOG Galaxy: Manage installation, Verify / Repair. Epic: Manage, Verify). It fixes damaged game files in minutes and leaves your mods' files alone, and a full reinstall almost never finds the problem any faster.</div>
+
+  <h2>Why one patch breaks so much at once</h2>
+  <p>Most Cyberpunk mods don't run by themselves. They sit on top of a few framework mods that hook into the game. CET runs Lua mods, RED4ext loads native plugins, redscript compiles <code>.reds</code> script mods every time you launch, and ArchiveXL, TweakXL and Codeware give other mods extra features they lean on. All of those are tied to the game version.</p>
+  <p>So the game patches, a framework stops working, and everything built on it goes down too. That's how one update "breaks twenty mods" when really it broke two. After a patch I'd update the frameworks first, test, and only then start looking at individual mods.</p>
+
+  <div class="box"><b>Stop surprise updates</b>
+  On Steam, right-click the game, Properties, Updates, "Only update this game when I launch it". When a patch comes out, leave it until your frameworks have been updated for it. GOG and Epic have their own auto-update switches (those are in the full guide).</div>
+
+  <h2>Keep a change log</h2>
+  <p>Nothing fancy, just a plain text file. Every time you install, remove or change something, add a line like "Dec 4: installed X 1.2, started crashing in cars". When something breaks later, it shows you exactly which mod to look at.</p>
+
+  <div class="cta">
+    <b>The full guide</b><br>
+    I put all of this into one PDF, along with the stuff that didn't fit here: crashes during play (reading crash reports and lining up log timestamps), stutter and input lag, Vortex problems, a clean reset that keeps your saves, and a one-page reference of every file, folder and log.<br>
+    <a class="btn" href="https://ko-fi.com/s/e0e1c7c9bf">Get the PDF on Ko-fi</a>
+  </div>
+  <div class="related"><b>More free pages:</b> <a href="crashes-during-play.html">Crashes during play</a> · <a href="find-the-broken-mod.html">Find which mod is broken</a> · <a href="mods-not-working-after-update.html">Mods stopped working after an update</a> · <a href="stutter-low-fps-mods.html">Stutter and low FPS with mods</a> · <a href="vortex-mod-not-working.html">Vortex mod does nothing</a> · <a href="index.html">All Cyberpunk 2077 guides</a></div>
+</main>
+<footer>By Nickfinite1998. Written with some AI help. Not affiliated with CD PROJEKT RED.</footer>
+</body>
+</html>
