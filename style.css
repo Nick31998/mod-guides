@@ -112,3 +112,17 @@ body.sk .banner .fx { background: radial-gradient(ellipse at 15% 100%, rgba(209,
 @media (max-width: 1220px) { .banner.lee { margin: 18px 20px 8px; } }
 @media (max-width: 700px) { .banner.lee { height: 300px; } .banner.lee .inner { padding-left: 26px; width: auto; }
   .banner.lee h1 { font-size: 34px; } .banner.lee .sub { font-size: 15px; } .banner.lee::before { background: rgba(11,11,12,.55); } }
+/* v6: dark theme for everyone */
+:root { color-scheme: dark; --ink:#e7e8ee; --muted:#a4a8b6; --accent:#ff5fae; --accent2:#3cc9b7; --soft:#1d1d24; --line:#2d2f38; }
+body { background: #111114; }
+body.cp { --accent: #ff4f9a; } body.er { --accent: #e0b456; } body.sk { --accent: #ff5fae; }
+h1, h2, h3, h4 { color: #fff; } h3 { color: var(--accent); }
+.box { background: #14201f; } .box.warn { background: #24151e; }
+th { background: #24242c; } td { border-color: var(--line); }
+tr:nth-child(even) td { background: #16161b; }
+.card, .cta { border: 1px solid #26262e; } .card .txt, .card { background: #18181e; }
+.cta { background: #18181e; }
+.pill.nexus { background: #26272e; border: 1px solid #34363f; }
+header.site { background: #0b0b0d; border-bottom: 1px solid #1f1f25; }
+footer { border-top-color: var(--line); }
+::selection { background: #ff5e5b; color: #fff; }
