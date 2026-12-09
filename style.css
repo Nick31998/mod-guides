@@ -73,3 +73,15 @@ body.sk .banner .fx { background: radial-gradient(ellipse at 15% 100%, rgba(209,
 .card span { font-size: 14px; color: #c9ccd6; line-height: 1.45; display: block; }
 @media (max-width: 600px) { .banner { height: 250px; } .banner h1 { font-size: 25px; } }
 @media (prefers-reduced-motion: reduce) { .banner .bg, .banner .fx, .banner .tag { animation: none !important; } .card, .card .pic { transition: none; } }
+/* front page profile */
+.me { display: flex; gap: 18px; align-items: center; margin: 6px 0 4px; }
+.me .avatar { width: 84px; height: 84px; border-radius: 50%; flex: none; border: 3px solid #ff5fae; box-shadow: 0 4px 16px rgba(209,21,127,.35); background: #15121b; }
+.me .lede { margin: 0 0 10px; }
+.links { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 9px; border-radius: 999px; font-weight: 700; font-size: 15px;
+        text-decoration: none; color: #fff; transition: transform .2s, filter .2s; }
+.pill:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.pill.nexus { background: #2b2d33; }
+.pill.kofi { background: #ff5e5b; }
+.pill img, .pill svg { flex: none; }
+@media (max-width: 600px) { .me { flex-direction: column; align-items: flex-start; } }
