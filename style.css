@@ -140,3 +140,21 @@ header.site nav a.home { color: #ff5e5b; }
 body.er .banner h1 { text-shadow: 0 2px 18px rgba(0,0,0,.7); }
 .banner .bg { filter: saturate(.85) contrast(1.05); }
 ::selection { background: #ff5e5b; }
+/* v8: mods page + front page mods band */
+.banner.lee.small { height: 250px; }
+.banner.lee.small h1 { font-size: 50px; }
+.mods { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin: 14px 0 30px; }
+.mod { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: #18181e; border: 1px solid #26262e;
+       color: #fff; text-decoration: none; transition: transform .25s, border-color .25s; }
+.mod:hover { transform: translateY(-4px); border-color: #ff5e5b; }
+.mod .pic { height: 130px; background-size: cover; background-position: center; }
+.mod .txt { padding: 12px 14px 14px; display: flex; flex-direction: column; flex: 1; }
+.mod b { font-size: 17px; margin-bottom: 4px; }
+.mod span { font-size: 14px; color: #c9ccd6; line-height: 1.45; flex: 1; }
+.mod em { font-style: normal; font-weight: 700; color: #ff5e5b; font-size: 14px; margin-top: 10px; }
+.modsband { display: block; margin: 22px 0 8px; padding: 16px 18px; border-radius: 10px; text-decoration: none; color: #fff;
+            background: linear-gradient(90deg, #22161a, #18181e 60%); border: 1px solid #3a2326; transition: border-color .25s; }
+.modsband:hover { border-color: #ff5e5b; }
+.modsband b { display: block; font-size: 19px; } .modsband span { color: #c9ccd6; font-size: 15px; display: block; margin: 3px 0 6px; }
+.modsband em { font-style: normal; font-weight: 700; color: #ff5e5b; }
+header.site nav { flex-wrap: wrap; row-gap: 6px; }
