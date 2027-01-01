@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="68 78 440 440"><defs>
+<g id="d"><path d="M440 472 L362 462 L405 395 L450 400Z" fill="#f47a20"/></g>
+<path id="a" d="M312 312 L384 294 L376 320 Q452 342 490 410 L440 472 Q420 395 364 360 L342 386Z" fill="#f6f5f7"/>
+<g id="all"><circle cx="288" cy="298" r="180" fill="#fc923d"/><use xlink:href="#d"/><use xlink:href="#d" transform="rotate(90 288 298)"/><use xlink:href="#d" transform="rotate(180 288 298)"/><use xlink:href="#d" transform="rotate(270 288 298)"/><use xlink:href="#a"/><use xlink:href="#a" transform="rotate(90 288 298)"/><use xlink:href="#a" transform="rotate(180 288 298)"/><use xlink:href="#a" transform="rotate(270 288 298)"/></g></defs><use xlink:href="#all"/></svg>
